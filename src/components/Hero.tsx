@@ -1,73 +1,44 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Shield } from "lucide-react";
-import heroImage from "@/assets/hero-image.jpg";
+import { Activity, ArrowRight } from "lucide-react";
+import logo from "@/assets/farishte-logo.png.asset.json";
+
+const demoUrl = "https://youtube.com/shorts/Z9BZ-BpUBxc";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
-      {/* Background decorative elements */}
+    <section className="relative flex min-h-[82svh] items-center justify-center overflow-hidden bg-gradient-to-br from-background via-background to-primary/5">
       <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-      <div className="absolute top-20 right-20 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-20 left-20 w-96 h-96 bg-accent/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
-      
-      <div className="container mx-auto px-4 py-20 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Content */}
-          <div className="space-y-8 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full border border-primary/20">
-              <Shield className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">India's Next-Gen Safety Solution</span>
-            </div>
-            
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
-              <span className="bg-gradient-to-r from-primary via-primary-glow to-accent bg-clip-text text-transparent">
-                FARISHTE
-              </span>
-            </h1>
-            
-            <h2 className="text-2xl md:text-4xl font-semibold text-foreground/90">
-              Your AI Guardian Angel on the Road
-            </h2>
-            
-            <p className="text-lg text-muted-foreground max-w-xl mx-auto lg:mx-0">
-              AI-powered safety app that detects accidents, predicts risks, and connects you to the nearest help—saving lives one alert at a time.
-            </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <Button variant="hero" size="lg" className="text-lg group">
-                Join Beta Program
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              <Button variant="outline" size="lg" className="text-lg">
-                Watch Demo
-              </Button>
-            </div>
-            
-            <div className="flex gap-8 justify-center lg:justify-start text-center">
-              <div>
-                <div className="text-3xl font-bold text-primary">1.5L+</div>
-                <div className="text-sm text-muted-foreground">Annual Deaths</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-accent">4 min</div>
-                <div className="text-sm text-muted-foreground">1 Death Every</div>
-              </div>
-              <div>
-                <div className="text-3xl font-bold text-success">300M+</div>
-                <div className="text-sm text-muted-foreground">Potential Users</div>
-              </div>
-            </div>
-          </div>
-          
-          {/* Image */}
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-r from-primary to-accent rounded-3xl blur-2xl opacity-20 animate-pulse" />
-            <img 
-              src={heroImage} 
-              alt="FARISHTE Safety App on smartphone showing emergency alerts" 
-              className="relative rounded-3xl shadow-2xl w-full max-w-2xl mx-auto transform hover:scale-105 transition-transform duration-500"
+
+      <div className="container relative z-10 mx-auto px-4 py-14 md:py-20">
+        <div className="mx-auto max-w-4xl space-y-7 text-center">
+          <div className="flex flex-col items-center gap-3">
+            <img
+              src={logo.url}
+              alt="FARISHTE road safety logo"
+              className="h-20 w-20 rounded-2xl border border-border shadow-lg"
             />
+            <span className="text-sm font-bold tracking-[0.18em] text-primary">FARISHTE</span>
           </div>
+
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-primary">
+            <Activity className="h-4 w-4" />
+            <span className="text-sm font-semibold">Prototype in Testing</span>
+          </div>
+
+          <h1 className="text-4xl font-bold leading-tight text-foreground md:text-6xl">
+            FARISHTE: Road Safety for Two-Wheeler Riders
+          </h1>
+
+          <p className="mx-auto max-w-3xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+            An Android app prototype being tested to detect speed breakers and potholes using smartphone sensors.
+          </p>
+
+          <Button asChild variant="hero" size="lg" className="group h-12 px-7 text-base">
+            <a href={demoUrl} target="_blank" rel="noreferrer">
+              Watch Demo
+              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+            </a>
+          </Button>
         </div>
       </div>
     </section>
